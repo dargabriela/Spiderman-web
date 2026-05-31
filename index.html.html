@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>The Amazing Spider-Man</title>
+    <style>
+        :root { --rojo: #9c2020; --azul: #002461; --fondo: #051024; }
+        body { background-color: var(--fondo); color: #fff; font-family: sans-serif; margin: 0; }
+        
+        nav { background: #000c42; padding: 15px; display: flex; gap: 10px; justify-content: center; position: sticky; top: 0; z-index: 1000; border-bottom: 3px solid var(--rojo); }
+        nav button { background: var(--azul); color: white; padding: 10px 20px; cursor: pointer; border-radius: 5px; font-weight: bold; }
+        nav button:hover { background: var(--rojo); }
+
+        .tab-content { display: none; padding: 40px 20px; max-width: 800px; margin: auto; }
+        .tab-content.active { display: block; }
+
+        .card { width: 90%; max-width: 600px; margin: 20px auto; border: 2px solid var(--rojo); border-radius: 10px; overflow: hidden; background: rgba(0, 0, 0, 0.3); }
+        .foto-click { display: block; width: 100%; cursor: pointer; border-bottom: 2px solid var(--rojo); }
+        .acordeon-contenido { display: none; padding: 20px; background: rgba(255, 255, 255, 0.05); }
+
+.panel {
+    background: #fff;
+    padding: 10px;
+    border: 5px solid #000;
+    box-shadow: 5px 5px 0px #941e1e;
+}
+
+.panel img {
+    width: 100%;
+    border: 2px solid #000;
+}
+#araña-animada {
+    position: fixed;
+    font-size: 40px;
+    z-index: 9999;
+    pointer-events: none; /* Para que no bloquee los clics */
+    display: none;
+}
+
+@keyframes caminar {
+    0% { transform: translateY(100vh); }
+    100% { transform: translateY(-100px); }
+}
+    </style>
+</head>
+<body>
+    <div id="araña-animada">🕷️</div>
+    <nav>
+        <!-- Logo de Marvel en la izquierda -->
+    <a href="#" style="display: flex; align-items: center; margin-right: auto; padding-left: 10px;">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/b/b9/Marvel_Logo.svg" alt="Marvel Logo" style="height: 30px;">
+    </a>
+        <button onclick="openTab(event, 'bienvenida')">Bienvenida</button>
+        <button onclick="openTab(event, 'historia')">La Historia</button>
+        <button onclick="openTab(event, 'carta')">Carta a Gwen</button>
+        <button onclick="window.open('https://youtu.be/z0hWGUfxbbg?si=7cosfCv6mp-L3S56', '_blank')">🎵 Escuchar Música</button>
+</nav>
+    </nav>
+
+    <section id="bienvenida" class="tab-content active">
+        <h1>The Amazing Spider-Man</h1>
+        <p>Bienvenido al universo de Peter Parker.</p>
+        <img src="https://i.pinimg.com/736x/2e/d4/b3/2ed4b3eae2d27dce20b8903cfc970fef.jpg" style="width:100%; border-radius:10px;">
+    </section>
+
+    <section id="historia" class="tab-content">
+        <h1>Peter Parker</h1>
+        
+        <div class="card">
+            <img src="https://i.pinimg.com/736x/69/16/4e/69164ef4740ffbe260880965462267cd.jpg" class="foto-click" onclick="toggleInfo('info1')">
+            <div id="info1" class="acordeon-contenido">
+                <h3>¿Quién Soy?</h3>
+                <p>Spider-Man, el héroe que se columpia por los rascacielos de Nueva York.Mi vida nunca ha sido simple. Mis padres desaparecieron cuando era un niño, dejándome bajo el cuidado de mis tíos, Ben y May Parker. Crecí siendo un chico solitario en Queens, refugiado en la ciencia, la fotografía y mi patineta.</p>
+            
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://i.pinimg.com/1200x/0d/33/28/0d332827c7d90bb1e9bd69efbafb05c0.jpg" class="foto-click" onclick="toggleInfo('info2')">
+            <div id="info2" class="acordeon-contenido">
+                <h3>Tío Ben</h3>
+                <p>Al principio usé mis poderes de forma egoísta. Dejé escapar a un ladrón y, esa misma noche, ese mismo hombre asesinó a mi tío Ben. Su muerte me destrozó, pero me dejó una lección grabada a fuego: si tienes el poder de hacer algo bueno, tienes la responsabilidad moral de actuar. Desde entonces, protejo a los inocentes con un estilo ágil y usando el sarcasmo para ocultar mi miedo.</p>
+            </div>
+        </div>
+        <div class="card">
+            <img src="https://i.pinimg.com/736x/a0/80/90/a08090820e89dff3daed963fdfbedb08.jpg" class="foto-click" onclick="toggleInfo('info3')">
+            <div id="info3" class="acordeon-contenido">
+                <h3>Gwen Stacy</h3>
+                <p>Gwen Stacy es el amor de mi vida. Ella me conoció de verdad, aceptó mi secreto y luchó a mi lado. Lamentablemente, mi vida como héroe tiene un costo muy alto. No pude salvarla de una caída fatal durante mi pelea contra el Duende Verde. Su pérdida me hundió en una época muy oscura en la que dejé de contener mis golpes, lleno de culpa y dolor.</p>
+            </div>
+        </div>
+        
+        <div class="card">
+            <img src="https://i.pinimg.com/736x/78/03/78/7803789386f43395ffa18f0a3f4a638c.jpg" class="foto-click" onclick="toggleInfo('infobad')">
+            <div id="infobad" class="acordeon-contenido">
+                <h3>Mis enemigos</h3>
+                <p>Como Spider-Man, he tenido que enfrentarme a amenazas muy peligrosas en Nueva York. Muchos de ellos eran buenas personas que terminaron corrompidas por la ciencia o por accidentes trágicos, y algunos incluso tenían lazos directos con mi pasado y con Oscorp.</p>
+        <div class="card">
+            <img src="https://i.pinimg.com/webp/1200x/c2/37/06/c237064c546d0d5d5689bc75ebb30429.webp" class="foto-click" onclick="toggleInfo('info4')">
+            <div id="info4" class="acordeon-contenido">
+                <h3>El Lagarto (Dr. Curt Connors)</h3>
+                <p>Un brillante científico de Oscorp que fue amigo y colega de mi padre. Intentaba regenerar su brazo derecho usando ADN de reptil. La fórmula funcionó, pero lo transformó en un monstruo gigante que quería mutar a toda la ciudad. Logré sintetizar un antídoto y regresarlo a la normalidad, aunque lamentablemente no pude evitar la muerte del capitán George Stacy (el padre de Gwen) en la batalla.</p> 
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://i.pinimg.com/1200x/9f/ce/b1/9fceb17fa538c372531fc0725a692caf.jpg" class="foto-click" onclick="toggleInfo('info5')">
+            <div id="info5" class="acordeon-contenido">
+                <h3>Electro (Max Dillon)</h3>
+                <p>Un ingeniero eléctrico de Oscorp muy solitario e invisible para el mundo, que solía ser mi fan número uno. Cayó en un tanque lleno de anguilas eléctricas genéticamente modificadas. Al despertar con poderes eléctricos masivos, se sintió traicionado por mí tras un malentendido en Times Square. Con la ayuda de Gwen, logramos sobrecargar su cuerpo con energía para detenerlo, aunque regresó temporalmente cuando viajé al otro universo a través del multiverso.</p>
+            </div>
+        </div>
+        
+        <div class="card">
+            <img src="https://i.pinimg.com/1200x/1e/b2/5f/1eb25fa75c851bf2f0876c386bc3fd70.jpg" class="foto-click" onclick="toggleInfo('info6')">
+            <div id="info6" class="acordeon-contenido">
+                <h3>Duende Verde (Harry Osborn)</h3>
+                <p>Mi mejor amigo de la infancia, heredero del imperio Oscorp. Sufría una enfermedad genética mortal y, desesperado por salvarse, se inyectó el veneno de las arañas modificadas. La fórmula lo volvió demente y lo transformó en un monstruo sediento de venganza. Me atacó directamente donde más me dolía. Aunque logré vencerlo, fue el responsable de la peor tragedia de mi vida: la muerte de Gwen.</p>
+            </div>
+        </div>
+        </section>
+        <section id="carta" class="tab-content">
+    <div style="background: rgba(255, 255, 255, 0.05); padding: 40px; border-radius: 15px; border: 1px solid var(--rojo); text-align: center; max-width: 600px; margin: auto;">
+        <h2 style="color: var(--rojo);">Para: Gwen Stacy</h2>
+        <p style="font-style: italic; line-height: 1.6; font-size: 1.2rem;">
+            "Querida Gwen,<br><br>
+            Sé que no deberíamos estar aquí, pero no puedo evitar escribirte. 
+            Nueva York se siente diferente sin ti, más fría, más silenciosa. 
+            Cada rincón de esta ciudad me recuerda a nosotros, a nuestras risas 
+            y a todas las promesas que no pudimos cumplir.<br><br>
+            Dicen que el tiempo lo cura todo, pero con cada salto entre edificios, 
+            mi mente vuelve a ese reloj... a ese momento. 
+            Espero que donde estés, estés en paz.<br><br>
+            Siempre tuyo,<br>
+            Peter."
+        </p>
+    </div>
+</section>
+</div>
+
+    <script>
+        function toggleInfo(id) {
+            const el = document.getElementById(id);
+            el.style.display = (el.style.display === "block") ? "none" : "block";
+        }
+        function openTab(evt, tabName) {
+    // 1. Mostrar la araña
+    const araña = document.getElementById('araña-animada');
+    araña.style.display = 'block';
+    araña.style.animation = 'caminar 1s ease-in-out';
+    
+    // 2. Ocultar la araña después de 1 segundo
+    setTimeout(() => {
+        araña.style.display = 'none';
+    }, 1000);
+
+    // 3. Tu lógica original para cambiar pestañas
+    document.querySelectorAll('.tab-content').forEach(t => t.style.display = 'none');
+    document.getElementById(tabName).style.display = 'block';
+}
+            document.getElementById(tabName).style.display = 'block';
+        function checkTrivia() {
+            const r = document.getElementById('resp').value.toLowerCase();
+            document.getElementById('resultado').innerText = r.includes('lagarto') ? "¡Correcto!" : "Inténtalo de nuevo.";
+        }
+    </script>
+</body>
+</html>
